@@ -9,6 +9,10 @@ TaskFlow.Web/dist/
 TaskFlow.Web/.angular/
 TaskFlow.Web/.nx/
 
+# ── Seguridad: nunca committear .npmrc (puede llevar tokens de registro privado) ──
+.npmrc
+**/.npmrc
+
 # ── Editores / SO ─────────────────────────────────────
 .vs/
 .idea/

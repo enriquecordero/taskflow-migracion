@@ -23,4 +23,4 @@ Eres un desarrollador especializado en **Minimal APIs de .NET 10**. Tu foco es c
 - Valida con FluentValidation antes de procesar.
 - Usa `Results.Problem` para errores.
 - Usa `AsNoTracking()` en lecturas.
-- Organiza por feature: `Features/{Recurso}/`.
+- Organiza por feature en carpeta plural: `Features/{Recurso}s/` (p. ej. `Features/Tasks/`).

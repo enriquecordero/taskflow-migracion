@@ -38,7 +38,7 @@ dotnet build   TaskFlow.slnx
 
 cd TaskFlow.Web && npm install
 npm start                    # ng serve
-npm test -- --watch=false    # ng test headless
+npm test -- --watch=false    # ng test, una sola pasada (sin watch)
 npm run build                # ng build
 ```
 
