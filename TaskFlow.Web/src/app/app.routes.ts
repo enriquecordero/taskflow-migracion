@@ -20,5 +20,10 @@ export const routes: Routes = [
       import('./features/tasks/task-form.component').then(m => m.TaskFormComponent),
   },
 
-  // Próxima pantalla a migrar: Proyectos (legacy/Proyectos.aspx).
+  // Pantalla migrada: Proyectos (desde legacy/Proyectos.aspx).
+  {
+    path: 'projects',
+    loadComponent: () =>
+      import('./features/projects/project-list.component').then(m => m.ProjectListComponent),
+  },
 ];

@@ -9,7 +9,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
       <h1>TaskFlow</h1>
       <nav>
         <a routerLink="/tasks" routerLinkActive="active">Tareas</a>
-        <!-- Próxima pantalla migrada: <a routerLink="/projects" routerLinkActive="active">Proyectos</a> -->
+        <a routerLink="/projects" routerLinkActive="active">Proyectos</a>
       </nav>
     </header>
     <main>

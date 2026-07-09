@@ -114,9 +114,9 @@ Corre dotnet build, dotnet test y ng build. Arregla lo que falle y resume los ca
 |---|----------------------|--------|-------|
 | 1 | `Tareas.aspx`   | ✅ Hecho | Piloto — `features/tasks/task-list` + `TaskEndpoints`; reglas 409/400 con test |
 | 2 | `Editar.aspx`   | ✅ Hecho | Piloto — `features/tasks/task-form` (alta/edición) sobre el mismo recurso Tasks |
-| 3 | `Proyectos.aspx`| ⬜ Pendiente | Lista (Repeater) + alta rápida; regla "nombre único" |
+| 3 | `Proyectos.aspx`| ✅ Hecho | `features/projects/project-list` + `ProjectEndpoints`; regla "nombre único" → 409 con test |
 
-> Pantallas 1–2 migradas como ejemplo de referencia en la rama `feat/migrar-tareas`.
+> Referencia: pantallas 1–2 en la rama `feat/migrar-tareas`; pantalla 3 en `feat/migrar-proyectos` (incluye las tres).
 
 Leyenda: ⬜ Pendiente · 🟡 En progreso · ✅ Hecho. **Actualiza esta tabla al terminar cada pantalla.**
 
