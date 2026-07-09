@@ -1,23 +1,24 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  { path: '', redirectTo: 'tasks', pathMatch: 'full' },
+
+  // Pantalla migrada: Tareas (lista + formulario). Lazy loading con loadComponent.
   {
-    path: '',
-    loadComponent: () => import('./home.component').then(m => m.HomeComponent)
+    path: 'tasks',
+    loadComponent: () =>
+      import('./features/tasks/task-list.component').then(m => m.TaskListComponent),
   },
-  // ──────────────────────────────────────────────────────────────────────────
-  // PUNTO DE EXTENSIÓN DE LA MIGRACIÓN
-  // Cada pantalla migrada añade su ruta con lazy loading (loadComponent). Ejemplo:
-  //
-  //   {
-  //     path: 'tasks',
-  //     loadComponent: () =>
-  //       import('./features/tasks/task-list.component').then(m => m.TaskListComponent)
-  //   },
-  //   {
-  //     path: 'tasks/:id',
-  //     loadComponent: () =>
-  //       import('./features/tasks/task-form.component').then(m => m.TaskFormComponent)
-  //   },
-  // ──────────────────────────────────────────────────────────────────────────
+  {
+    path: 'tasks/new',
+    loadComponent: () =>
+      import('./features/tasks/task-form.component').then(m => m.TaskFormComponent),
+  },
+  {
+    path: 'tasks/:id/edit',
+    loadComponent: () =>
+      import('./features/tasks/task-form.component').then(m => m.TaskFormComponent),
+  },
+
+  // Próxima pantalla a migrar: Proyectos (legacy/Proyectos.aspx).
 ];

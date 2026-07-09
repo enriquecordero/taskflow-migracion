@@ -112,9 +112,11 @@ Corre dotnet build, dotnet test y ng build. Arregla lo que falle y resume los ca
 
 | # | Pantalla (`legacy/`) | Estado | Notas |
 |---|----------------------|--------|-------|
-| 1 | `Tareas.aspx`   | ⬜ Pendiente | **Piloto** — lista con filtro + borrado (GridView) |
-| 2 | `Editar.aspx`   | ⬜ Pendiente | **Piloto** — formulario alta/edición (validators, reglas) |
+| 1 | `Tareas.aspx`   | ✅ Hecho | Piloto — `features/tasks/task-list` + `TaskEndpoints`; reglas 409/400 con test |
+| 2 | `Editar.aspx`   | ✅ Hecho | Piloto — `features/tasks/task-form` (alta/edición) sobre el mismo recurso Tasks |
 | 3 | `Proyectos.aspx`| ⬜ Pendiente | Lista (Repeater) + alta rápida; regla "nombre único" |
+
+> Pantallas 1–2 migradas como ejemplo de referencia en la rama `feat/migrar-tareas`.
 
 Leyenda: ⬜ Pendiente · 🟡 En progreso · ✅ Hecho. **Actualiza esta tabla al terminar cada pantalla.**
 
