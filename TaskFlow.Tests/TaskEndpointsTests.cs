@@ -62,13 +62,17 @@ public class TaskEndpointsTests : IDisposable
         new { title, description = (string?)null, priority = "Medium", dueDate, projectId = (int?)null };
 
     [Fact]
-    public async Task Post_ConDatosValidos_Devuelve201()
+    public async Task Post_ConDatosValidos_Devuelve201_YEstadoInicialTodo()
     {
         // Act
         var response = await _client.PostAsJsonAsync("/api/tasks", NewTask("Diseñar el API"));
 
         // Assert
         response.StatusCode.Should().Be(HttpStatusCode.Created);
+        response.Headers.Location.Should().NotBeNull();
+        var creada = await response.Content.ReadFromJsonAsync<TaskDetailDto>();
+        // Regla: el estado inicial siempre es Todo, no lo decide el cliente.
+        creada!.Status.Should().Be("Todo");
     }
 
     [Fact]
@@ -144,6 +148,61 @@ public class TaskEndpointsTests : IDisposable
         response.StatusCode.Should().Be(HttpStatusCode.Conflict);
     }
 
-    // DTO local sólo para deserializar en el test.
+    [Fact]
+    public async Task Post_ConTituloMuyLargo_Devuelve400()
+    {
+        // Arrange: 121 caracteres supera el máximo de 120.
+        var titulo = new string('x', 121);
+
+        // Act
+        var response = await _client.PostAsJsonAsync("/api/tasks", NewTask(titulo));
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.BadRequest);
+    }
+
+    [Fact]
+    public async Task Put_TareaPendiente_ConDatosValidos_Devuelve200_YActualiza()
+    {
+        // Arrange
+        var id = SeedTask(TaskState.Todo);
+        var body = new { title = "Título editado", description = "desc", status = "InProgress", priority = "High", dueDate = (string?)null, projectId = (int?)null };
+
+        // Act
+        var response = await _client.PutAsJsonAsync($"/api/tasks/{id}", body);
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        var actualizada = await _client.GetFromJsonAsync<TaskDetailDto>($"/api/tasks/{id}");
+        actualizada!.Title.Should().Be("Título editado");
+        actualizada.Status.Should().Be("InProgress");
+        actualizada.Priority.Should().Be("High");
+    }
+
+    [Fact]
+    public async Task Get_PorIdInexistente_Devuelve404()
+    {
+        // Act
+        var response = await _client.GetAsync("/api/tasks/9999");
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    [Fact]
+    public async Task Put_IdInexistente_Devuelve404()
+    {
+        // Arrange
+        var body = new { title = "X", description = (string?)null, status = "Todo", priority = "Medium", dueDate = (string?)null, projectId = (int?)null };
+
+        // Act
+        var response = await _client.PutAsJsonAsync("/api/tasks/9999", body);
+
+        // Assert
+        response.StatusCode.Should().Be(HttpStatusCode.NotFound);
+    }
+
+    // DTOs locales sólo para deserializar en los tests.
     private record TaskListItemDto(int Id, string Title, string Priority, string Status, string? DueDate);
+    private record TaskDetailDto(int Id, string Title, string? Description, string Status, string Priority, string? DueDate, int? ProjectId);
 }

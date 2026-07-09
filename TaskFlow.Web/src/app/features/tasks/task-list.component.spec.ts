@@ -45,11 +45,27 @@ describe('TaskListComponent', () => {
     expect(fixture.componentInstance.filtered().map(t => t.id)).toEqual([2]);
   });
 
-  it('canDelete es falso para una tarea completada (regla rescatada del legacy)', () => {
+  it('canDelete distingue tareas completadas de las que no (regla rescatada del legacy)', () => {
     const fixture = TestBed.createComponent(TaskListComponent);
     fixture.detectChanges();
     httpMock.expectOne(`${environment.apiUrl}/api/tasks`).flush(tareas);
 
-    expect(fixture.componentInstance.canDelete(tareas[1])).toBeFalse();
+    expect(fixture.componentInstance.canDelete(tareas[0])).toBeTrue();  // InProgress
+    expect(fixture.componentInstance.canDelete(tareas[1])).toBeFalse(); // Done
+  });
+
+  it('remove() borra vía DELETE y saca la tarea de la signal (update optimista)', () => {
+    spyOn(window, 'confirm').and.returnValue(true);
+    const fixture = TestBed.createComponent(TaskListComponent);
+    fixture.detectChanges();
+    httpMock.expectOne(`${environment.apiUrl}/api/tasks`).flush(tareas);
+
+    fixture.componentInstance.remove(tareas[0]);
+
+    const del = httpMock.expectOne(`${environment.apiUrl}/api/tasks/1`);
+    expect(del.request.method).toBe('DELETE');
+    del.flush(null, { status: 204, statusText: 'No Content' });
+
+    expect(fixture.componentInstance.tasks().map(t => t.id)).toEqual([2]);
   });
 });

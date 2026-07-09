@@ -46,7 +46,7 @@ import { TaskPriority, TaskStatus } from '../../models/task.model';
         <input type="date" formControlName="dueDate" />
       </div>
 
-      <button type="submit" [disabled]="saving()">Guardar</button>
+      <button type="submit" [disabled]="saving() || form.disabled">Guardar</button>
       <a routerLink="/tasks">Cancelar</a>
     </form>
   `,
@@ -102,6 +102,9 @@ export class TaskFormComponent implements OnInit {
   }
 
   guardar(): void {
+    // Una tarea Done tiene el form deshabilitado: no se envía nada (el API además responde 409).
+    if (this.form.disabled) return;
+
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -134,7 +137,15 @@ export class TaskFormComponent implements OnInit {
 
   private mensajeDeError(e: HttpErrorResponse): string {
     if (e.status === 409) return e.error?.detail ?? 'La operación no está permitida en el estado actual.';
-    if (e.status === 400) return 'Hay datos inválidos. Revisa el formulario.';
+    if (e.status === 400) return this.primerErrorDeValidacion(e) ?? 'Hay datos inválidos. Revisa el formulario.';
     return 'No se pudo guardar la tarea.';
+  }
+
+  // Surfacea el mensaje específico del ValidationProblem del API (p.ej. "La fecha de
+  // vencimiento no puede estar en el pasado."), en vez de un genérico, igual que el legacy.
+  private primerErrorDeValidacion(e: HttpErrorResponse): string | null {
+    const errors = e.error?.errors as Record<string, string[]> | undefined;
+    const primerCampo = errors && Object.values(errors).find(msgs => msgs?.length);
+    return primerCampo?.[0] ?? e.error?.detail ?? e.error?.title ?? null;
   }
 }
