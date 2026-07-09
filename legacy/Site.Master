@@ -1,0 +1,29 @@
+<%-- ============================================================
+     MASTER PAGE LEGACY (layout compartido de WebForms)
+     ❌ MUERE COMPLETA: su equivalente en Angular es AppComponent
+        (header + <nav> con RouterLink + <router-outlet />).
+     ============================================================ --%>
+<%@ Master Language="C#" AutoEventWireup="true"
+           CodeBehind="Site.Master.cs" Inherits="TaskFlow.Legacy.SiteMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>TaskFlow (legacy)</title>
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header>
+            <h1>TaskFlow</h1>
+            <nav>
+                <a href="Tareas.aspx">Tareas</a>
+                <a href="Proyectos.aspx">Proyectos</a>
+            </nav>
+        </header>
+        <main>
+            <%-- El contenido de cada .aspx entra aquí. En Angular: <router-outlet /> --%>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </form>
+</body>
+</html>

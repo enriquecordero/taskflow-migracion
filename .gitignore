@@ -1,0 +1,16 @@
+# ── .NET ──────────────────────────────────────────────
+bin/
+obj/
+*.user
+
+# ── Node / Angular ────────────────────────────────────
+node_modules/
+TaskFlow.Web/dist/
+TaskFlow.Web/.angular/
+TaskFlow.Web/.nx/
+
+# ── Editores / SO ─────────────────────────────────────
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
