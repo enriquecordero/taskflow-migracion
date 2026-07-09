@@ -91,6 +91,36 @@ TaskFlow.Tests/         → xUnit
 
 Regla de oro del flujo de datos: **la entidad de dominio NUNCA cruza el HTTP; sólo viaja el DTO.**
 
+**El corte de responsabilidades, visto de una pantalla:**
+
+```mermaid
+flowchart TB
+    L["Tareas.aspx + code-behind<br/>(todo mezclado)"]
+    L --> X["MUERE<br/>ViewState · IsPostBack<br/>AutoPostBack · DataBind · Master Page"]
+    L --> B["VA AL BACKEND<br/>SQL inline · reglas de negocio"]
+    L --> A["VA A ANGULAR<br/>controles · formato · navegación"]
+    X --> XD["se elimina"]
+    B --> BD["Minimal API + FluentValidation<br/>400 / 409"]
+    A --> AD["standalone component<br/>signals + @if/@for"]
+```
+
+**El flujo de una petición (fíjate en la frontera del DTO):**
+
+```mermaid
+flowchart LR
+    subgraph Browser["Angular 19 (browser :4200)"]
+        C["TaskListComponent<br/>signal tasks()"] --> S["TaskService<br/>inject(HttpClient)"]
+        S --> M["models/task.model.ts<br/>(espeja el DTO)"]
+    end
+    subgraph Api[".NET 10 API :5100"]
+        E["MapTaskEndpoints()"] --> V["FluentValidation"]
+        V --> DB[("EF Core InMemory")]
+    end
+    S -->|"GET /api/tasks (JSON)"| E
+    E -->|"TaskResponse (DTO)"| S
+    DB -.->|TaskItem NO sale de aquí| E
+```
+
 ## Las piezas de Copilot que ya trae el repo
 
 Ya están creadas; en cada ejercicio las usas.
@@ -171,6 +201,19 @@ npm start
 | 5 | Formulario | `task-form` (desde `Editar.aspx`) | Agente `frontend-builder` |
 | 6 | Paridad | Checklist + tests | Agente `paridad-reviewer` |
 | 7 | Todo junto | `Proyectos.aspx` en un prompt | Prompt `/migrar-pantalla` + MCP |
+
+### El flujo de una pantalla, de un vistazo
+
+```mermaid
+flowchart LR
+    E1["1 · Anatomía<br/>clasificar"] --> E2["2 · Contrato<br/>/extraer-contrato"]
+    E2 --> E3["3 · Backend<br/>api-builder"]
+    E3 --> E4["4 · Lista<br/>frontend-builder"]
+    E4 --> E5["5 · Formulario"]
+    E5 --> E6["6 · Paridad<br/>paridad-reviewer"]
+    E6 --> E7["7 · Commit<br/>una pantalla = un PR"]
+    E7 -.->|repite por pantalla| E1
+```
 
 ---
 
