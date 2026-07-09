@@ -154,7 +154,8 @@ Igual que un buen kata, tú construyes y luego comparas contra la solución de r
 | Rama | Qué contiene | Úsala para |
 |------|--------------|-----------|
 | **`inicio`** (por defecto) | Esqueleto que compila + `/legacy` + config de Copilot. **Sin pantallas de dominio.** | **Empezar aquí.** Es lo que migras. |
-| **`feat/migrar-tareas`** | La pantalla piloto **Tareas** ya migrada (back + front + tests). | **Comparar** tu resultado / desbloquearte. |
+| **`feat/migrar-tareas`** | La pantalla piloto **Tareas** ya migrada (back + front + tests). | **Comparar** los Ejercicios 1–6. |
+| **`feat/migrar-proyectos`** | Tareas **y** Proyectos migradas (incluye la regla "nombre único → 409"). | **Comparar** el Ejercicio 7. |
 
 ```bash
 git switch inicio            # punto de partida (aquí trabajas)
@@ -405,6 +406,8 @@ Con `.vscode/mcp.json` activo, pídele a Copilot que consulte el MCP `angular-cl
 
 ### Paso 7.3: Cierra
 Actualiza el inventario de pantallas en `CLAUDE.md` (§8, ⬜ → ✅) y haz un commit: **una pantalla = un commit/PR**.
+
+> Solución de referencia de este ejercicio: rama **`feat/migrar-proyectos`** (`git switch feat/migrar-proyectos`).
 
 ---
 
